@@ -203,10 +203,10 @@ video {
   position: fixed;
 }
 
-/* Main Overlay */
+/* Main Overlay — single seamless tint over the continuous fixed video */
 #main {
   position: relative;
-  background-color: rgba(15, 22, 28, 0.28);
+  background-color: rgba(12, 18, 24, 0.38);
 }
 
 /* 🌿 Page 1 (Hero Section) */
@@ -221,7 +221,7 @@ video {
   position: relative;
   padding: 90px 24px 64px;
   z-index: 10;
-  background: radial-gradient(circle at 50% 45%, rgba(12, 20, 26, 0.14) 0%, rgba(10, 16, 22, 0.42) 100%);
+  background: transparent;
 }
 
 .hero-eyebrow {
@@ -530,6 +530,7 @@ video {
     url("footer-bg.jpg");
   background-size: cover;
   background-position: center;
+  background-attachment: fixed;
   min-height: 100vh;
   padding: 112px 24px 96px;
   text-align: center;
@@ -540,6 +541,12 @@ video {
   position: relative;
   z-index: 10;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* On Home page (#main), let the single continuous background video flow seamlessly through #page4 */
+#main #page4 {
+  background: transparent;
+  background-image: none;
 }
 
 .programs-header {

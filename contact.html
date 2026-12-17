@@ -24,14 +24,32 @@
     body {
       min-height: 100vh;
       color: #f4f7f3;
-      background-color: #161f24;
-      background-image:
-        linear-gradient(180deg, rgba(16, 22, 26, 0.18) 0%, rgba(16, 22, 26, 0.24) 100%),
-        url("contact-bg.jpg");
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
+      background-color: #141a1e;
       overflow-x: clip;
+      position: relative;
+    }
+
+    /* Moving Misty Canyon Background Video */
+    .contact-bg-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .contact-bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(14, 20, 26, 0.32) 0%,
+        rgba(12, 18, 24, 0.42) 55%,
+        rgba(10, 14, 18, 0.58) 100%
+      );
+      z-index: -1;
+      pointer-events: none;
     }
 
     /* Floating Dark Glass Navbar */
@@ -496,6 +514,12 @@
   </style>
 </head>
 <body>
+  <!-- Continuous Moving Background Video -->
+  <video class="contact-bg-video" autoplay loop muted playsinline preload="auto" poster="footer-bg.jpg">
+    <source src="https://videos.pexels.com/video-files/854293/854293-hd_1280_720_30fps.mp4" type="video/mp4">
+  </video>
+  <div class="contact-bg-overlay"></div>
+
   <!-- Floating Dark Glass Navbar -->
   <nav class="contact-nav">
     <a href="index.html#page1" class="nav-brand">
