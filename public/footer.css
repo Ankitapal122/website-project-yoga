@@ -562,63 +562,61 @@ html, body {
 
 @media (max-width: 600px) {
   .yb-footer-inner {
-    padding: 34px 12px 20px;
+    padding: 40px 20px 24px;
   }
 
   .yb-footer-grid {
-    grid-template-columns: repeat(3, minmax(58px, 1fr)) minmax(108px, 1.5fr);
-    gap: 8px;
-    padding: 0 0 22px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 20px;
+    padding: 0 0 28px;
   }
 
   .yb-footer-col h4 {
-    font-size: 9.5px;
-    letter-spacing: 0.7px;
-    margin-bottom: 10px;
+    font-size: 13px;
+    letter-spacing: 1.1px;
+    margin-bottom: 13px;
   }
 
   .yb-footer-links {
-    gap: 6px;
+    gap: 9px;
   }
 
   .yb-footer-links a {
-    font-size: 9.2px;
-    line-height: 1.3;
+    font-size: 13.5px;
+    line-height: 1.4;
   }
 
   .yb-footer-contact-list {
-    gap: 7px;
+    gap: 11px;
   }
 
   .yb-footer-contact-item {
-    gap: 5px;
-    font-size: 8.8px;
-    line-height: 1.35;
+    gap: 8px;
+    font-size: 12.8px;
+    line-height: 1.45;
     word-break: break-word;
   }
 
   .yb-footer-contact-item svg {
-    width: 11px;
-    height: 11px;
+    width: 15px;
+    height: 15px;
     margin-top: 2px;
   }
 
   .yb-footer-bottom {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px 12px;
-    padding-top: 14px;
-    font-size: 9px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 18px;
+    font-size: 12px;
   }
 
   .yb-footer-legal {
-    gap: 5px;
+    gap: 8px;
   }
 
   .yb-footer-credit svg {
-    width: 11px;
-    height: 11px;
+    width: 14px;
+    height: 14px;
   }
 }
