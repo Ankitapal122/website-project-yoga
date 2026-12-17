@@ -893,26 +893,37 @@ video {
 
   #cards-container {
     height: auto;
-    flex-wrap: wrap;
-    gap: 30px;
-    padding: 40px 20px;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 24px 18px;
   }
 
   .card {
-    width: 70%;
-    height: 350px;
+    width: 100%;
+    max-width: 390px;
+    height: 290px;
   }
 
-  .overlay {
-    padding-top: 100px;
+  .card .overlay {
+    opacity: 1;
+    background: linear-gradient(180deg, rgba(16, 28, 20, 0.12) 0%, rgba(16, 28, 20, 0.78) 100%);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
   }
 
   .overlay h4 {
-    font-size: 24px;
+    font-size: 22px;
+    color: #ffffff;
+    margin-bottom: 8px;
   }
 
   .overlay p {
-    font-size: 15px;
+    font-size: 14px;
+    color: rgba(240, 246, 240, 0.9);
+    line-height: 1.5;
   }
 
   #page3 {

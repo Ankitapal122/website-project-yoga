@@ -119,7 +119,64 @@
     }
   }
 
+  function initMobileNav() {
+    var nav = document.querySelector("#nav, .workshop-nav, .contact-nav");
+    if (!nav || nav.querySelector(".yb-mobile-toggle")) return;
+
+    var toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "yb-mobile-toggle";
+    toggleBtn.setAttribute("aria-label", "Toggle navigation menu");
+    toggleBtn.setAttribute("aria-expanded", "false");
+    toggleBtn.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<line x1="3" y1="6" x2="21" y2="6"></line>' +
+      '<line x1="3" y1="12" x2="21" y2="12"></line>' +
+      '<line x1="3" y1="18" x2="21" y2="18"></line>' +
+      '</svg>';
+    nav.appendChild(toggleBtn);
+
+    var drawer = document.createElement("div");
+    drawer.className = "yb-mobile-drawer";
+
+    var links = nav.querySelectorAll(".nav-links a");
+    links.forEach(function (a) {
+      var clone = document.createElement("a");
+      clone.href = a.getAttribute("href");
+      clone.textContent = a.textContent;
+      if (a.classList.contains("active")) clone.classList.add("active");
+      clone.addEventListener("click", function () {
+        drawer.classList.remove("open");
+        toggleBtn.setAttribute("aria-expanded", "false");
+      });
+      drawer.appendChild(clone);
+    });
+
+    var authWrap = document.createElement("div");
+    authWrap.className = "yb-mobile-drawer-auth";
+    authWrap.innerHTML =
+      '<a href="login.html" class="drawer-login">Login</a>' +
+      '<a href="admin-login.html" class="drawer-admin">Admin</a>';
+    drawer.appendChild(authWrap);
+
+    document.body.appendChild(drawer);
+
+    toggleBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var isOpen = drawer.classList.toggle("open");
+      toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!drawer.contains(e.target) && !toggleBtn.contains(e.target)) {
+        drawer.classList.remove("open");
+        toggleBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
   function initYogaBlissFooter() {
+    initMobileNav();
     var forms = document.querySelectorAll(".yb-newsletter-form");
     forms.forEach(function (form) {
       form.addEventListener("submit", function (e) {
