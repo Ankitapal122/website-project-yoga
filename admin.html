@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Yoga Bliss 🌿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #f4f7f5;
+      --surface: #ffffff;
+      --border: #e5ece7;
+      --text-main: #1b2a21;
+      --text-muted: #6b7b72;
+      --sage: #4a9661;
+      --sage-dark: #38794c;
+      --sage-soft: #e8f4eb;
+      --sage-pill: #d9f0df;
+      --amber-soft: #fef3d6;
+      --amber-text: #9a6700;
+      --blue-soft: #e6f2fc;
+      --blue-text: #1c6496;
+      --red-soft: #fdeaea;
+      --red-text: #b72b2b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 248px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 22px 14px;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 12px 24px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .sidebar-brand svg {
+      width: 30px;
+      height: 26px;
+      color: var(--sage);
+    }
+
+    .sidebar-brand span {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #4b5c52;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn:hover {
+      background: #f2f7f3;
+      color: var(--text-main);
+    }
+
+    .nav-btn.active {
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      font-weight: 600;
+    }
+
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: 8px;
+      bottom: 8px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--sage);
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: var(--sage);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .admin-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5eb176 0%, #3a7c4e 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .admin-mini-text {
+      min-width: 0;
+    }
+
+    .admin-mini-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .admin-mini-role {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .logout-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #55665c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .logout-icon-btn:hover {
+      background: var(--red-soft);
+      color: var(--red-text);
+      border-color: #f4c7c7;
+    }
+
+    /* Main Area */
+    .main-wrap {
+      flex: 1;
+      margin-left: 248px;
+      padding: 22px 28px 40px;
+      max-width: calc(100% - 248px);
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-title h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .topbar-title p {
+      font-size: 12.8px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      width: 240px;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px 0 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fbf9;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--sage);
+      background: #fff;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      height: 38px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--sage);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      height: 38px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.18s ease;
+    }
+
+    .btn-outline:hover {
+      background: #f2f7f3;
+    }
+
+    /* Panels / Views */
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--sage-dark);
+      font-weight: 500;
+    }
+
+    .kpi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Middle Grid: Chart + Today Schedule */
+    .mid-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .card-head h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--sage-dark);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Schedule List */
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: #fafcfa;
+      border: 1px solid var(--border);
+    }
+
+    .schedule-time {
+      min-width: 72px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .schedule-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--sage);
+      flex-shrink: 0;
+    }
+
+    .schedule-info h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .schedule-info p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      font-size: 13.5px;
+      padding: 13px 12px;
+      border-bottom: 1px solid #f0f4f1;
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-Confirmed { background: var(--sage-pill); color: var(--sage-dark); }
+    .status-Pending { background: var(--amber-soft); color: var(--amber-text); }
+    .status-Completed { background: var(--blue-soft); color: var(--blue-text); }
+    .status-Cancelled { background: var(--red-soft); color: var(--red-text); }
+
+    .status-select {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .icon-action {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 5px 7px;
+      border-radius: 6px;
+      font-size: 13px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-action:hover {
+      background: var(--red-soft);
+      color: var(--red-text);
+    }
+
+    /* Editor Grids for Classes, Workshops, Gallery */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .editor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .editor-img-box {
+      position: relative;
+      width: 100%;
+      height: 175px;
+      overflow: hidden;
+      background: #e9efeb;
+    }
+
+    .editor-img-preview {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .change-photo-overlay {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(20, 32, 24, 0.78);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .change-photo-overlay:hover {
+      background: var(--sage);
+      transform: translateY(-1px);
+    }
+
+    .card-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-card-save {
+      flex: 1;
+      height: 36px;
+      border: none;
+      border-radius: 9px;
+      background: var(--sage);
+      color: #ffffff;
+      font-size: 12.8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .btn-card-save:hover {
+      background: var(--sage-dark);
+    }
+
+    .btn-card-delete {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid #f4c7c7;
+      border-radius: 9px;
+      background: var(--red-soft);
+      color: var(--red-text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-card-delete:hover {
+      background: #fad6d6;
+    }
+
+    .editor-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fafcfa;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      border-color: var(--sage);
+      background: #fff;
+    }
+
+    .field-textarea {
+      min-height: 64px;
+      resize: vertical;
+    }
+
+    .img-upload-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .upload-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      border: 1px solid #cce3d1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .upload-btn:hover {
+      background: #d8eedc;
+    }
+
+    .gallery-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4b5c52;
+      cursor: pointer;
+    }
+
+    .tab-chip.active {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1b2e21;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1120px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .mid-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar { position: static; width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      body { flex-direction: column; }
+      .main-wrap { margin-left: 0; max-width: 100%; padding: 16px; }
+      .settings-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-brand" title="View Live Website">
+      <svg viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 4C15.5 9 14.5 14 14.5 18.5C14.5 22 16 24.5 18 25.5C20 24.5 21.5 22 21.5 18.5C21.5 14 20.5 9 18 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M14.5 17.5C11 14 7.5 12.5 5 13C6 18 9.5 22.5 14.5 24.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21.5 17.5C25 14 28.5 12.5 31 13C30 18 26.5 22.5 21.5 24.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>YOGA BLISS</span>
+    </a>
+
+    <ul class="nav-menu">
+      <li><button class="nav-btn active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Dashboard</span>
+      </button></li>
+      <li><button class="nav-btn" data-view="classes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Manage Classes</span>
+      </button></li>
+      <li><button class="nav-btn" data-view="workshops">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Workshops</span>
+      </button></li>
+      <li><button class="nav-btn" data-view="members">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Members</span>
+      </button></li>
+      <li><button class="nav-btn" data-view="bookings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Bookings</span>
+        <span class="nav-badge" id="bookingsCountBadge">0</span>
+      </button></li>
+      <li><button class="nav-btn" data-view="messages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>Messages</span>
+        <span class="nav-badge" id="messagesCountBadge">0</span>
+      </button></li>
+      <li><button class="nav-btn" data-view="gallery">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Gallery</span>
+      </button></li>
+      <li><button class="nav-btn" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="admin-mini">
+        <div class="avatar-circle" id="sidebarAvatar">A</div>
+        <div class="admin-mini-text">
+          <div class="admin-mini-name" id="sidebarAdminName">Ankita Pal</div>
+          <div class="admin-mini-role">Super Admin</div>
+        </div>
+      </div>
+      <button class="logout-icon-btn" id="logoutBtn" title="Log Out">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1 id="pageTitle">Dashboard / Overview</h1>
+        <p id="welcomeText">Welcome back, Ankita Pal (palankita450000@gmail.com)</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="globalSearch" placeholder="Search bookings, members..." />
+        </div>
+        <a href="index.html" target="_blank" class="btn-outline">View Live Site &#8599;</a>
+        <button class="btn-primary" id="quickRefreshBtn">Refresh Data</button>
+      </div>
+    </header>
+
+    <!-- 1. DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view-panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Total Members</div>
+            <div class="kpi-value" id="kpiMembers">0</div>
+            <div class="kpi-sub">Active studio community</div>
+          </div>
+          <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Active Classes</div>
+            <div class="kpi-value" id="kpiClasses">3</div>
+            <div class="kpi-sub">In progress across halls</div>
+          </div>
+          <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Upcoming Workshops</div>
+            <div class="kpi-value" id="kpiWorkshops">3</div>
+            <div class="kpi-sub">Open for reservations</div>
+          </div>
+          <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Total Revenue</div>
+            <div class="kpi-value" id="kpiRevenue">&#8377;0</div>
+            <div class="kpi-sub" id="kpiBookingsSub">0 total bookings</div>
+          </div>
+          <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        </div>
+      </div>
+
+      <div class="mid-grid">
+        <div class="card">
+          <div class="card-head">
+            <h2>Enrollment Overview</h2>
+          </div>
+          <svg viewBox="0 0 540 195" width="100%" height="195" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4a9661" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#4a9661" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <g stroke="#edf2ee" stroke-width="1">
+              <line x1="38" y1="25" x2="520" y2="25"/>
+              <line x1="38" y1="65" x2="520" y2="65"/>
+              <line x1="38" y1="105" x2="520" y2="105"/>
+              <line x1="38" y1="145" x2="520" y2="145"/>
+            </g>
+            <g fill="#7d8d84" font-size="11">
+              <text x="10" y="29">200</text>
+              <text x="10" y="69">150</text>
+              <text x="10" y="109">100</text>
+              <text x="16" y="149">50</text>
+              <text x="40" y="176">Jan</text>
+              <text x="132" y="176">Feb</text>
+              <text x="226" y="176">Mar</text>
+              <text x="320" y="176">Apr</text>
+              <text x="412" y="176">May</text>
+              <text x="500" y="176">Jun</text>
+            </g>
+            <path d="M 48 148 C 95 110, 120 104, 144 108 C 185 115, 208 134, 238 124 C 276 112, 300 68, 332 68 C 368 68, 396 86, 424 78 C 460 66, 488 44, 512 32 L 512 155 L 48 155 Z" fill="url(#areaGrad)"/>
+            <path d="M 48 148 C 95 110, 120 104, 144 108 C 185 115, 208 134, 238 124 C 276 112, 300 68, 332 68 C 368 68, 396 86, 424 78 C 460 66, 488 44, 512 32" fill="none" stroke="#4a9661" stroke-width="2.6"/>
+            <g fill="#4a9661" stroke="#fff" stroke-width="2">
+              <circle cx="48" cy="148" r="4.5"/>
+              <circle cx="144" cy="108" r="4.5"/>
+              <circle cx="238" cy="124" r="4.5"/>
+              <circle cx="332" cy="68" r="4.5"/>
+              <circle cx="424" cy="78" r="4.5"/>
+              <circle cx="512" cy="32" r="4.5"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Today's Schedule</h2>
+            <button class="link-btn" onclick="switchView('classes')">Manage All</button>
+          </div>
+          <div class="schedule-list" id="todayScheduleList"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Recent Bookings &amp; Registrations</h2>
+          <button class="link-btn" onclick="switchView('bookings')">View All Bookings</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Member Name</th>
+                <th>Class / Workshop</th>
+                <th>Pass / Spots</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="recentBookingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MANAGE CLASSES VIEW -->
+    <section id="view-classes" class="view-panel">
+      <div class="card-head">
+        <h2>Manage Yoga Classes (Live on Home &amp; Classes Pages)</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-outline" id="addClassBtn">+ Add Class</button>
+          <button class="btn-primary" id="saveClassesBtn">Save All Class Changes</button>
+        </div>
+      </div>
+      <div class="editor-grid" id="classesEditorGrid"></div>
+    </section>
+
+    <!-- 3. WORKSHOPS VIEW -->
+    <section id="view-workshops" class="view-panel">
+      <div class="card-head">
+        <h2>Manage Workshops (Live on Workshops &amp; Reserve Pages)</h2>
+        <button class="btn-primary" id="saveWorkshopsBtn">Save Workshop Changes</button>
+      </div>
+      <div class="editor-grid" id="workshopsEditorGrid"></div>
+    </section>
+
+    <!-- 4. MEMBERS VIEW -->
+    <section id="view-members" class="view-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Registered Members &amp; Guests</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Joined Date</th>
+                <th>Activity Count</th>
+              </tr>
+            </thead>
+            <tbody id="membersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BOOKINGS VIEW -->
+    <section id="view-bookings" class="view-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>All Class &amp; Workshop Bookings</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Guest</th>
+                <th>Contact</th>
+                <th>Program</th>
+                <th>Pass / Spots</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+            <tbody id="allBookingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MESSAGES VIEW -->
+    <section id="view-messages" class="view-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Contact Form Inquiries</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email / Phone</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+            <tbody id="messagesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALLERY VIEW -->
+    <section id="view-gallery" class="view-panel">
+      <div class="card-head">
+        <h2>Gallery Image Manager (Add, Change &amp; Save Photos)</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-outline" id="addGalleryPhotoBtn">+ Add New Photo</button>
+          <button class="btn-primary" id="saveGalleryBtn">Save Gallery Changes</button>
+        </div>
+      </div>
+      <div class="gallery-tabs">
+        <button class="tab-chip active" data-gallery="morning">Morning Flow Gallery</button>
+        <button class="tab-chip" data-gallery="evening">Evening Flow Gallery</button>
+        <button class="tab-chip" data-gallery="weekend">Weekend Retreat Gallery</button>
+      </div>
+      <div class="editor-grid" id="galleryEditorGrid"></div>
+    </section>
+
+    <!-- 8. SETTINGS VIEW -->
+    <section id="view-settings" class="view-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Website Settings &amp; Admin Authority</h2>
+          <button class="btn-primary" id="saveSettingsBtn">Save Website Settings</button>
+        </div>
+        <div class="settings-grid">
+          <div>
+            <label class="field-label">Studio Name</label>
+            <input class="field-input" id="setStudioName" />
+          </div>
+          <div>
+            <label class="field-label">Admin Display Name</label>
+            <input class="field-input" id="setAdminName" />
+          </div>
+          <div>
+            <label class="field-label">Hero Eyebrow Text</label>
+            <input class="field-input" id="setHeroEyebrow" />
+          </div>
+          <div>
+            <label class="field-label">Hero Main Title</label>
+            <input class="field-input" id="setHeroTitle" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label class="field-label">Hero Subtitle</label>
+            <textarea class="field-textarea" id="setHeroSubtitle"></textarea>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label class="field-label">Studio Address (Footer &amp; Contact)</label>
+            <input class="field-input" id="setAddress" />
+          </div>
+          <div>
+            <label class="field-label">Studio Phone</label>
+            <input class="field-input" id="setPhone" />
+          </div>
+          <div>
+            <label class="field-label">Studio Contact Email</label>
+            <input class="field-input" id="setEmail" />
+          </div>
+          <div>
+            <label class="field-label">Weekday Hours</label>
+            <input class="field-input" id="setHoursWeekday" />
+          </div>
+          <div>
+            <label class="field-label">Weekend Hours</label>
+            <input class="field-input" id="setHoursWeekend" />
+          </div>
+          <div style="grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 14px;">
+            <label class="field-label">Change Admin Password (Optional, min 4 chars)</label>
+            <input type="password" class="field-input" id="setNewPassword" placeholder="Leave blank to keep current password" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">Saved!</div>
+
+  <script>
+    const token = localStorage.getItem("yb_admin_token");
+    if (!token) {
+      window.location.href = "admin-login.html";
+    }
+
+    let state = {
+      admin: null,
+      stats: {},
+      settings: {},
+      classes: [],
+      workshops: [],
+      galleries: { morning: [], evening: [], weekend: [] },
+      bookings: [],
+      messages: [],
+      members: []
+    };
+    let activeGalleryKey = "morning";
+    let searchQuery = "";
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    async function apiFetch(url, options = {}) {
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token,
+          ...(options.headers || {})
+        }
+      });
+      if (res.status === 401) {
+        localStorage.removeItem("yb_admin_token");
+        window.location.href = "admin-login.html";
+        throw new Error("Unauthorized");
+      }
+      return res.json();
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return "-";
+      const d = new Date(iso);
+      return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function fmtINR(val) {
+      return "₹" + (Number(val) || 0).toLocaleString("en-IN");
+    }
+
+    // Navigation switching
+    const viewTitles = {
+      dashboard: "Dashboard / Overview",
+      classes: "Manage Classes",
+      workshops: "Manage Workshops",
+      members: "Studio Members",
+      bookings: "Bookings & Reservations",
+      messages: "Contact Inquiries",
+      gallery: "Gallery Image Manager",
+      settings: "Website Settings"
+    };
+
+    function switchView(name) {
+      document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      const panel = document.getElementById("view-" + name);
+      if (panel) panel.classList.add("active");
+      const btn = document.querySelector(`.nav-btn[data-view="${name}"]`);
+      if (btn) btn.classList.add("active");
+      document.getElementById("pageTitle").textContent = viewTitles[name] || "Dashboard";
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
+    });
+
+    document.getElementById("globalSearch").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderBookings();
+      renderMembers();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      try { await apiFetch("/api/admin/logout", { method: "POST" }); } catch (e) {}
+      localStorage.removeItem("yb_admin_token");
+      localStorage.removeItem("yb_admin_profile");
+      window.location.href = "admin-login.html";
+    });
+
+    document.getElementById("quickRefreshBtn").addEventListener("click", loadDashboard);
+
+    // Image file upload helper
+    function triggerImageUpload(onUploaded) {
+      const input = document.createElement("input");
+      input.type = "file";
+      input.accept = "image/*";
+      input.onchange = () => {
+        const file = input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            showToast("Uploading image...");
+            const data = await apiFetch("/api/admin/upload", {
+              method: "POST",
+              body: JSON.stringify({ filename: file.name, dataUrl: reader.result })
+            });
+            if (data.success && data.url) {
+              onUploaded(data.url);
+              showToast("Image uploaded! Click Save to publish.");
+            } else {
+              showToast(data.message || "Upload failed.");
+            }
+          } catch (err) {
+            showToast("Upload failed.");
+          }
+        };
+        reader.readAsDataURL(file);
+      };
+      input.click();
+    }
+
+    function renderOverview() {
+      const adminName = state.settings.adminName || "Ankita Pal";
+      document.getElementById("sidebarAdminName").textContent = adminName;
+      document.getElementById("sidebarAvatar").textContent = adminName.charAt(0).toUpperCase();
+      document.getElementById("welcomeText").textContent = `Welcome back, ${adminName} (${state.admin?.email || "palankita450000@gmail.com"})`;
+
+      document.getElementById("kpiMembers").textContent = state.stats.totalMembers ?? state.members.length;
+      document.getElementById("kpiClasses").textContent = state.classes.length;
+      document.getElementById("kpiWorkshops").textContent = state.workshops.length;
+      document.getElementById("kpiRevenue").textContent = fmtINR(state.stats.totalRevenue || 0);
+      document.getElementById("kpiBookingsSub").textContent = `${state.bookings.length} total bookings`;
+      document.getElementById("bookingsCountBadge").textContent = state.bookings.length;
+      document.getElementById("messagesCountBadge").textContent = state.messages.length;
+
+      // Today's schedule
+      const sched = document.getElementById("todayScheduleList");
+      sched.innerHTML = state.classes.map((c) => `
+        <div class="schedule-item">
+          <div class="schedule-time">${(c.time || "").split("•")[0].trim()}</div>
+          <div class="schedule-dot"></div>
+          <div class="schedule-info">
+            <h4>${c.title}</h4>
+            <p>Instructor: ${c.instructor} &bull; ${c.studio}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderBookings() {
+      const filtered = state.bookings.filter((b) => {
+        if (!searchQuery) return true;
+        return (
+          (b.name || "").toLowerCase().includes(searchQuery) ||
+          (b.email || "").toLowerCase().includes(searchQuery) ||
+          (b.programName || "").toLowerCase().includes(searchQuery) ||
+          (b.id || "").toLowerCase().includes(searchQuery)
+        );
+      });
+
+      const recentBody = document.getElementById("recentBookingsBody");
+      recentBody.innerHTML = filtered.slice(0, 6).map((b) => `
+        <tr>
+          <td><strong>${b.name}</strong><div style="font-size:11.5px;color:var(--text-muted)">${b.email}</div></td>
+          <td>${b.programName}</td>
+          <td>${b.passOrSpots || "-"}</td>
+          <td>${fmtDate(b.createdAt)}</td>
+          <td><span class="status-pill status-${b.status}">${b.status}</span></td>
+          <td>
+            <button class="icon-action" title="Delete" onclick="deleteBooking('${b.id}')">&#128465;</button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--text-muted)">No bookings yet.</td></tr>`;
+
+      const allBody = document.getElementById("allBookingsBody");
+      allBody.innerHTML = filtered.map((b) => `
+        <tr>
+          <td style="font-weight:600;font-size:12px;">${b.id}</td>
+          <td><strong>${b.name}</strong><div style="font-size:11.5px;color:var(--text-muted)">${b.notes || ""}</div></td>
+          <td>${b.email}<div style="font-size:11.5px;color:var(--text-muted)">${b.phone || ""}</div></td>
+          <td>${b.programName}</td>
+          <td>${b.passOrSpots || "-"}</td>
+          <td><strong>${fmtINR(b.amount)}</strong></td>
+          <td>
+            <select class="status-select" onchange="updateBookingStatus('${b.id}', this.value)">
+              ${["Confirmed", "Pending", "Completed", "Cancelled"].map((s) =>
+                `<option value="${s}" ${b.status === s ? "selected" : ""}>${s}</option>`
+              ).join("")}
+            </select>
+          </td>
+          <td><button class="icon-action" title="Delete" onclick="deleteBooking('${b.id}')">&#128465;</button></td>
+        </tr>
+      `).join("") || `<tr><td colspan="8" style="text-align:center;color:var(--text-muted)">No bookings found.</td></tr>`;
+    }
+
+    async function updateBookingStatus(id, status) {
+      await apiFetch(`/api/admin/bookings/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ status })
+      });
+      showToast(`Booking ${id} marked ${status}`);
+      loadDashboard();
+    }
+
+    async function deleteBooking(id) {
+      if (!confirm("Delete this booking?")) return;
+      await apiFetch(`/api/admin/bookings/${id}`, { method: "DELETE" });
+      showToast("Booking deleted.");
+      loadDashboard();
+    }
+
+    function renderMessages() {
+      const body = document.getElementById("messagesTableBody");
+      body.innerHTML = state.messages.map((m) => `
+        <tr>
+          <td><strong>${m.name}</strong></td>
+          <td>${m.email}<div style="font-size:11.5px;color:var(--text-muted)">${m.phone || ""}</div></td>
+          <td>${m.subject || "General"}</td>
+          <td style="max-width:320px;">${m.message}</td>
+          <td>${fmtDate(m.createdAt)}</td>
+          <td><button class="icon-action" title="Delete" onclick="deleteMessage('${m.id}')">&#128465;</button></td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--text-muted)">No messages yet.</td></tr>`;
+    }
+
+    async function deleteMessage(id) {
+      if (!confirm("Delete this message?")) return;
+      await apiFetch(`/api/admin/messages/${id}`, { method: "DELETE" });
+      showToast("Message deleted.");
+      loadDashboard();
+    }
+
+    function renderMembers() {
+      const filtered = state.members.filter((m) => {
+        if (!searchQuery) return true;
+        return (m.name || "").toLowerCase().includes(searchQuery) || (m.email || "").toLowerCase().includes(searchQuery);
+      });
+      document.getElementById("membersTableBody").innerHTML = filtered.map((m) => `
+        <tr>
+          <td><strong>${m.name || "-"}</strong></td>
+          <td>${m.email}</td>
+          <td>${fmtDate(m.joinedAt)}</td>
+          <td>${m.loginCount || 1}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" style="text-align:center;color:var(--text-muted)">No members yet.</td></tr>`;
+    }
+
+    async function saveClassesToServer(message) {
+      await apiFetch("/api/admin/classes", {
+        method: "PUT",
+        body: JSON.stringify({ classes: state.classes })
+      });
+      showToast(message || "Class changes saved to live website!");
+      renderOverview();
+    }
+
+    function renderClassesEditor() {
+      const grid = document.getElementById("classesEditorGrid");
+      grid.innerHTML = state.classes.map((c, idx) => `
+        <div class="editor-card">
+          <div class="editor-img-box">
+            <img class="editor-img-preview" id="classPrev-${idx}" src="${c.image}" alt="${c.title}" />
+            <button type="button" class="change-photo-overlay" onclick="uploadClassImage(${idx})">&#128247; Change Photo</button>
+          </div>
+          <div class="editor-body">
+            <div>
+              <label class="field-label">Title</label>
+              <input class="field-input" value="${c.title}" oninput="state.classes[${idx}].title = this.value" />
+            </div>
+            <div>
+              <label class="field-label">Badge</label>
+              <input class="field-input" value="${c.badge}" oninput="state.classes[${idx}].badge = this.value" />
+            </div>
+            <div>
+              <label class="field-label">Timing</label>
+              <input class="field-input" value="${c.time}" oninput="state.classes[${idx}].time = this.value" />
+            </div>
+            <div>
+              <label class="field-label">Instructor</label>
+              <input class="field-input" value="${c.instructor}" oninput="state.classes[${idx}].instructor = this.value" />
+            </div>
+            <div>
+              <label class="field-label">Studio Location</label>
+              <input class="field-input" value="${c.studio}" oninput="state.classes[${idx}].studio = this.value" />
+            </div>
+            <div>
+              <label class="field-label">Description</label>
+              <textarea class="field-textarea" oninput="state.classes[${idx}].desc = this.value">${c.desc}</textarea>
+            </div>
+            <div>
+              <label class="field-label">Image URL or Upload</label>
+              <div class="img-upload-row">
+                <input class="field-input" id="classImgInput-${idx}" value="${c.image}" oninput="state.classes[${idx}].image = this.value; document.getElementById('classPrev-${idx}').src = this.value;" />
+                <button type="button" class="upload-btn" onclick="uploadClassImage(${idx})">Change Photo</button>
+              </div>
+            </div>
+            <div class="card-footer-actions">
+              <button type="button" class="btn-card-save" onclick="saveClassesToServer('${c.title} saved!')">Save Changes</button>
+              ${idx >= 3 ? `<button type="button" class="btn-card-delete" onclick="deleteClassItem(${idx})">Delete</button>` : ""}
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.uploadClassImage = function (idx) {
+      triggerImageUpload(async (url) => {
+        state.classes[idx].image = url;
+        document.getElementById(`classImgInput-${idx}`).value = url;
+        document.getElementById(`classPrev-${idx}`).src = url;
+        await saveClassesToServer("Photo changed & saved live!");
+      });
+    };
+
+    window.deleteClassItem = async function (idx) {
+      if (!confirm("Delete this class?")) return;
+      state.classes.splice(idx, 1);
+      renderClassesEditor();
+      await saveClassesToServer("Class removed!");
+    };
+
+    document.getElementById("addClassBtn").addEventListener("click", () => {
+      state.classes.push({
+        id: "class-" + Date.now(),
+        badge: "NEW SESSION",
+        title: "New Yoga Flow",
+        time: "7:30 AM – 8:30 AM • Mon – Fri",
+        level: "All Levels",
+        instructor: "Elena Vance",
+        studio: "Main Lotus Hall",
+        desc: "Mindful movement and breathwork for balance and clarity.",
+        image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=85",
+        pageUrl: "morning.html"
+      });
+      renderClassesEditor();
+      showToast("New class added! Edit details and click Save.");
+    });
+
+    document.getElementById("saveClassesBtn").addEventListener("click", () => saveClassesToServer("All classes saved to live website!"));
+
+    async function saveWorkshopsToServer(message) {
+      await apiFetch("/api/admin/workshops", {
+        method: "PUT",
+        body: JSON.stringify({ workshops: state.workshops })
+      });
+      showToast(message || "Workshops saved to live website!");
+      renderOverview();
+    }
+
+    function renderWorkshopsEditor() {
+      const grid = document.getElementById("workshopsEditorGrid");
+      grid.innerHTML = state.workshops.map((w, idx) => `
+        <div class="editor-card">
+          <div class="editor-img-box">
+            <img class="editor-img-preview" id="wsPrev-${idx}" src="${w.image}" alt="${w.title}" />
+            <button type="button" class="change-photo-overlay" onclick="uploadWorkshopImage(${idx})">&#128247; Change Photo</button>
+          </div>
+          <div class="editor-body">
+            <div>
+              <label class="field-label">Workshop Title</label>
+              <input class="field-input" value="${w.title}" oninput="state.workshops[${idx}].title = this.value" />
+            </div>
+            <div>
+              <label class="field-label">Badge</label>
+              <input class="field-input" value="${w.badge}" oninput="state.workshops[${idx}].badge = this.value" />
+            </div>
+            <div>
+              <label class="field-label">Date</label>
+              <input class="field-input" value="${w.date}" oninput="state.workshops[${idx}].date = this.value" />
+            </div>
+            <div>
+              <label class="field-label">Timing</label>
+              <input class="field-input" value="${w.time}" oninput="state.workshops[${idx}].time = this.value" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label class="field-label">Price (₹)</label>
+                <input type="number" class="field-input" value="${w.price}" oninput="state.workshops[${idx}].price = Number(this.value)" />
+              </div>
+              <div>
+                <label class="field-label">Spots Left</label>
+                <input type="number" class="field-input" value="${w.spotsLeft}" oninput="state.workshops[${idx}].spotsLeft = Number(this.value)" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Instructor</label>
+              <input class="field-input" value="${w.instructor}" oninput="state.workshops[${idx}].instructor = this.value" />
+            </div>
+            <div>
+              <label class="field-label">Image URL or Upload</label>
+              <div class="img-upload-row">
+                <input class="field-input" id="wsImgInput-${idx}" value="${w.image}" oninput="state.workshops[${idx}].image = this.value; document.getElementById('wsPrev-${idx}').src = this.value;" />
+                <button type="button" class="upload-btn" onclick="uploadWorkshopImage(${idx})">Change Photo</button>
+              </div>
+            </div>
+            <div class="card-footer-actions">
+              <button type="button" class="btn-card-save" onclick="saveWorkshopsToServer('${w.title} saved!')">Save Changes</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.uploadWorkshopImage = function (idx) {
+      triggerImageUpload(async (url) => {
+        state.workshops[idx].image = url;
+        document.getElementById(`wsImgInput-${idx}`).value = url;
+        document.getElementById(`wsPrev-${idx}`).src = url;
+        await saveWorkshopsToServer("Workshop photo changed & saved live!");
+      });
+    };
+
+    document.getElementById("saveWorkshopsBtn").addEventListener("click", () => saveWorkshopsToServer("Workshops updated on live website!"));
+
+    async function saveGalleryToServer(message) {
+      await apiFetch("/api/admin/galleries", {
+        method: "PUT",
+        body: JSON.stringify({ galleries: state.galleries })
+      });
+      showToast(message || "Gallery saved & live on website!");
+    }
+
+    function renderGalleryEditor() {
+      const items = state.galleries[activeGalleryKey] || [];
+      const grid = document.getElementById("galleryEditorGrid");
+      grid.innerHTML = items.map((item, idx) => `
+        <div class="editor-card">
+          <div class="editor-img-box">
+            <img class="editor-img-preview" id="galPrev-${idx}" src="${item.image}" alt="${item.title}" />
+            <button type="button" class="change-photo-overlay" onclick="uploadGalleryImage(${idx})">&#128247; Change Photo</button>
+          </div>
+          <div class="editor-body">
+            <div>
+              <label class="field-label">Card Caption</label>
+              <input class="field-input" value="${item.title}" oninput="state.galleries['${activeGalleryKey}'][${idx}].title = this.value" />
+            </div>
+            <div>
+              <label class="field-label">Image URL or Upload</label>
+              <div class="img-upload-row">
+                <input class="field-input" id="galImgInput-${idx}" value="${item.image}" oninput="state.galleries['${activeGalleryKey}'][${idx}].image = this.value; document.getElementById('galPrev-${idx}').src = this.value;" />
+                <button type="button" class="upload-btn" onclick="uploadGalleryImage(${idx})">Change Photo</button>
+              </div>
+            </div>
+            <div class="card-footer-actions">
+              <button type="button" class="btn-card-save" onclick="saveGalleryToServer('Photo saved to live gallery!')">Save</button>
+              <button type="button" class="btn-card-delete" onclick="deleteGalleryPhoto(${idx})">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.uploadGalleryImage = function (idx) {
+      triggerImageUpload(async (url) => {
+        state.galleries[activeGalleryKey][idx].image = url;
+        document.getElementById(`galImgInput-${idx}`).value = url;
+        document.getElementById(`galPrev-${idx}`).src = url;
+        await saveGalleryToServer("Photo changed & saved live!");
+      });
+    };
+
+    window.deleteGalleryPhoto = async function (idx) {
+      if (!confirm("Remove this photo from the gallery?")) return;
+      state.galleries[activeGalleryKey].splice(idx, 1);
+      renderGalleryEditor();
+      await saveGalleryToServer("Photo removed from gallery!");
+    };
+
+    document.getElementById("addGalleryPhotoBtn").addEventListener("click", () => {
+      triggerImageUpload(async (url) => {
+        if (!Array.isArray(state.galleries[activeGalleryKey])) {
+          state.galleries[activeGalleryKey] = [];
+        }
+        state.galleries[activeGalleryKey].push({
+          title: "New Yoga Moment",
+          image: url
+        });
+        renderGalleryEditor();
+        await saveGalleryToServer("New photo added & saved live!");
+      });
+    });
+
+    document.querySelectorAll(".tab-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".tab-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeGalleryKey = chip.getAttribute("data-gallery");
+        renderGalleryEditor();
+      });
+    });
+
+    document.getElementById("saveGalleryBtn").addEventListener("click", () => saveGalleryToServer("Gallery images saved and live on website!"));
+
+    function renderSettings() {
+      const s = state.settings || {};
+      document.getElementById("setStudioName").value = s.studioName || "";
+      document.getElementById("setAdminName").value = s.adminName || "";
+      document.getElementById("setHeroEyebrow").value = s.heroEyebrow || "";
+      document.getElementById("setHeroTitle").value = s.heroTitle || "";
+      document.getElementById("setHeroSubtitle").value = s.heroSubtitle || "";
+      document.getElementById("setAddress").value = s.address || "";
+      document.getElementById("setPhone").value = s.phone || "";
+      document.getElementById("setEmail").value = s.email || "";
+      document.getElementById("setHoursWeekday").value = s.hoursWeekday || "";
+      document.getElementById("setHoursWeekend").value = s.hoursWeekend || "";
+      document.getElementById("setNewPassword").value = "";
+    }
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
+      const payload = {
+        studioName: document.getElementById("setStudioName").value.trim(),
+        adminName: document.getElementById("setAdminName").value.trim(),
+        heroEyebrow: document.getElementById("setHeroEyebrow").value.trim(),
+        heroTitle: document.getElementById("setHeroTitle").value.trim(),
+        heroSubtitle: document.getElementById("setHeroSubtitle").value.trim(),
+        address: document.getElementById("setAddress").value.trim(),
+        phone: document.getElementById("setPhone").value.trim(),
+        email: document.getElementById("setEmail").value.trim(),
+        hoursWeekday: document.getElementById("setHoursWeekday").value.trim(),
+        hoursWeekend: document.getElementById("setHoursWeekend").value.trim(),
+        newPassword: document.getElementById("setNewPassword").value.trim()
+      };
+      await apiFetch("/api/admin/settings", {
+        method: "PUT",
+        body: JSON.stringify({ settings: payload })
+      });
+      showToast("Website settings saved!");
+      loadDashboard();
+    });
+
+    async function loadDashboard() {
+      try {
+        const data = await apiFetch("/api/admin/dashboard");
+        if (!data.success) return;
+        state = { ...state, ...data };
+        renderOverview();
+        renderBookings();
+        renderMessages();
+        renderMembers();
+        renderClassesEditor();
+        renderWorkshopsEditor();
+        renderGalleryEditor();
+        renderSettings();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    loadDashboard();
+  </script>
+</body>
+</html>

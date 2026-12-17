@@ -1,0 +1,458 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* =========================================================
+   Shared Navbar Admin Button (Next to Login)
+   ========================================================= */
+.nav-auth-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.admin-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  text-decoration: none;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
+}
+
+.admin-nav-btn:hover {
+  background: rgba(133, 214, 72, 0.28);
+  border-color: rgba(167, 232, 110, 0.78);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+/* =========================================================
+   Yoga Bliss — Shared Atmospheric Footer
+   ========================================================= */
+.yb-footer {
+  position: relative;
+  width: 100%;
+  color: #f3f5f2;
+  background-color: #141a1e;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(15, 20, 24, 0.56) 0%,
+      rgba(14, 19, 23, 0.64) 48%,
+      rgba(10, 14, 18, 0.84) 100%
+    ),
+    url("footer-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  z-index: 20;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.yb-footer *,
+.yb-footer *::before,
+.yb-footer *::after {
+  box-sizing: border-box;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.yb-footer-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 52px 40px 30px;
+}
+
+/* ---------- Top Row: Brand + Newsletter Card ---------- */
+.yb-footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.yb-footer-brand-col {
+  flex: 1;
+  max-width: 480px;
+}
+
+.yb-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: #f5f2e8;
+}
+
+.yb-footer-logo svg {
+  width: 44px;
+  height: 38px;
+  color: #9dc274;
+  flex-shrink: 0;
+}
+
+.yb-footer-logo span {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 2.2px;
+  color: #f5f2e8;
+  line-height: 1;
+}
+
+.yb-footer-tagline {
+  margin-top: 18px;
+  margin-bottom: 24px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: rgba(238, 242, 238, 0.86);
+  font-weight: 400;
+}
+
+.yb-footer-social-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.yb-social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.yb-social-btn svg {
+  width: 16px;
+  height: 16px;
+  color: inherit;
+}
+
+.yb-social-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(99, 209, 34, 0.22);
+  border-color: #7ee23b;
+  color: #e9ffd8;
+}
+
+.yb-social-label {
+  margin-left: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(226, 232, 228, 0.72);
+  letter-spacing: 0.2px;
+}
+
+/* ---------- Newsletter Glass Card ---------- */
+.yb-newsletter-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 28px 30px 26px;
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    rgba(130, 144, 158, 0.28) 0%,
+    rgba(88, 102, 116, 0.24) 100%
+  );
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.yb-newsletter-card h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+
+.yb-newsletter-card p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(238, 243, 240, 0.86);
+  margin-bottom: 20px;
+}
+
+.yb-newsletter-form {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.yb-newsletter-input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 9px;
+  background: rgba(34, 44, 54, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.yb-newsletter-input::placeholder {
+  color: rgba(226, 232, 238, 0.68);
+}
+
+.yb-newsletter-input:focus {
+  background: rgba(24, 34, 42, 0.62);
+  border-color: rgba(126, 226, 59, 0.8);
+  box-shadow: 0 0 0 3px rgba(102, 212, 34, 0.2);
+}
+
+.yb-newsletter-btn {
+  height: 46px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #69d624 0%, #4ebe16 100%);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(78, 190, 22, 0.36);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.yb-newsletter-btn svg {
+  width: 16px;
+  height: 16px;
+  color: #ffffff;
+}
+
+.yb-newsletter-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(78, 190, 22, 0.48);
+}
+
+.yb-newsletter-btn:active {
+  transform: translateY(0);
+}
+
+.yb-newsletter-msg {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #c8f59b;
+  min-height: 0;
+  display: none;
+}
+
+.yb-newsletter-msg.show {
+  display: block;
+}
+
+/* ---------- Middle Row: 4 Navigation / Info Columns ---------- */
+.yb-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(140px, 1fr)) minmax(230px, 1.25fr);
+  gap: 36px;
+  padding: 0 0 42px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.yb-footer-col h4 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #e4daaa;
+  margin-bottom: 18px;
+}
+
+.yb-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.yb-footer-links a {
+  display: inline-block;
+  font-size: 14.5px;
+  font-weight: 400;
+  color: rgba(242, 245, 242, 0.88);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.yb-footer-links a:hover {
+  color: #b5e476;
+  transform: translateX(3px);
+}
+
+.yb-footer-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.yb-footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(240, 244, 240, 0.88);
+}
+
+.yb-footer-contact-item svg {
+  width: 17px;
+  height: 17px;
+  color: #cfc698;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.yb-footer-contact-item a {
+  color: rgba(240, 244, 240, 0.88);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.yb-footer-contact-item a:hover {
+  color: #b5e476;
+}
+
+/* ---------- Bottom Bar ---------- */
+.yb-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+  padding-top: 24px;
+  font-size: 13px;
+  color: rgba(226, 232, 228, 0.74);
+}
+
+.yb-footer-copy {
+  color: rgba(226, 232, 228, 0.78);
+}
+
+.yb-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.yb-footer-legal a {
+  color: rgba(226, 232, 228, 0.78);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.yb-footer-legal a:hover {
+  color: #ffffff;
+}
+
+.yb-footer-sep {
+  color: rgba(255, 255, 255, 0.32);
+  user-select: none;
+}
+
+.yb-footer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(226, 232, 228, 0.78);
+}
+
+.yb-footer-credit svg {
+  width: 15px;
+  height: 15px;
+  color: #cfc698;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .yb-footer-inner {
+    padding: 56px 28px 28px;
+  }
+
+  .yb-footer-top {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .yb-footer-brand-col,
+  .yb-newsletter-card {
+    max-width: 100%;
+  }
+
+  .yb-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .yb-footer-inner {
+    padding: 46px 20px 24px;
+  }
+
+  .yb-newsletter-card {
+    padding: 22px 20px;
+  }
+
+  .yb-newsletter-form {
+    flex-direction: column;
+  }
+
+  .yb-newsletter-btn {
+    width: 100%;
+  }
+
+  .yb-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 0 0 34px;
+  }
+
+  .yb-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

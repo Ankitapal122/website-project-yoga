@@ -1,0 +1,631 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yoga Workshops - Yoga Bliss 🌿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="footer.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #ffffff;
+      background-color: #121a20;
+      overflow-x: clip;
+      position: relative;
+    }
+
+    /* Background Misty Mountain Video */
+    .bg-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(20, 28, 36, 0.34) 0%,
+        rgba(18, 26, 34, 0.28) 45%,
+        rgba(14, 20, 26, 0.56) 100%
+      );
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Floating Glass Navbar */
+    .workshop-nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 48px);
+      max-width: 1480px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px 0 28px;
+      background: rgba(88, 102, 114, 0.42);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1.2px solid rgba(255, 255, 255, 0.32);
+      border-radius: 16px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+      z-index: 1000;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .nav-brand svg {
+      width: 30px;
+      height: 26px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .nav-brand span {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      height: 100%;
+    }
+
+    .nav-links a {
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.9px;
+      color: rgba(255, 255, 255, 0.9);
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #a6dc48;
+      font-weight: 600;
+    }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: -8px;
+      right: -8px;
+      height: 3px;
+      background: #9fd642;
+      border-radius: 3px 3px 0 0;
+      box-shadow: 0 0 10px rgba(159, 214, 66, 0.65);
+    }
+
+    .nav-login-btn {
+      height: 40px;
+      padding: 0 28px;
+      background: linear-gradient(180deg, #98cc42 0%, #82b532 100%);
+      color: #ffffff;
+      border-radius: 999px;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 5px 16px rgba(130, 181, 50, 0.4);
+      transition: transform 0.2s ease, background 0.25s ease;
+    }
+
+    .nav-login-btn:hover {
+      background: linear-gradient(180deg, #a5d84c 0%, #8ec239 100%);
+      transform: translateY(-1px);
+    }
+
+    /* Main Layout */
+    .page-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 132px 24px 80px;
+    }
+
+    /* Header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 46px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.55rem);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-leaf {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3));
+    }
+
+    .page-header p {
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: rgba(244, 248, 245, 0.92);
+      max-width: 650px;
+      margin: 0 auto;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* 3-Column Workshop Cards */
+    .workshops-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .workshop-card {
+      background: rgba(24, 31, 38, 0.84);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .workshop-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(159, 214, 66, 0.42);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.55);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9.5;
+      overflow: hidden;
+      background: #1a232b;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      background: #8cc63f;
+      color: #142611;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .workshop-card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .card-body {
+      padding: 22px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-body h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .card-meta {
+      display: grid;
+      grid-template-columns: 0.9fr 1.25fr 0.95fr;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: start;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: rgba(236, 242, 238, 0.9);
+    }
+
+    .meta-item svg {
+      width: 15px;
+      height: 15px;
+      color: #8cc63f;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .card-body p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(226, 234, 230, 0.82);
+      margin-bottom: 22px;
+      flex: 1;
+    }
+
+    .card-action {
+      display: flex;
+      align-items: center;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-reserve {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #86ba46 0%, #6ea134 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(110, 161, 52, 0.38);
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-reserve:hover {
+      background: linear-gradient(180deg, #94ca50 0%, #7bb23b 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(110, 161, 52, 0.52);
+    }
+
+    @media (max-width: 980px) {
+      .workshops-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .workshop-nav {
+        width: calc(100% - 20px);
+        height: 58px;
+        padding: 0 14px;
+        top: 10px;
+      }
+
+      .nav-brand span {
+        font-size: 16px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        overflow-x: auto;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .nav-login-btn {
+        height: 34px;
+        padding: 0 16px;
+        font-size: 12px;
+      }
+
+      .workshops-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Misty Mountain Video Background -->
+  <video class="bg-video" autoplay loop muted playsinline>
+    <source src="https://videos.pexels.com/video-files/854293/854293-hd_1280_720_30fps.mp4" type="video/mp4">
+  </video>
+  <div class="bg-overlay"></div>
+
+  <!-- Floating Glass Navbar -->
+  <nav class="workshop-nav">
+    <a href="index.html#page1" class="nav-brand">
+      <svg viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 4C15.5 9 14.5 14 14.5 18.5C14.5 22 16 24.5 18 25.5C20 24.5 21.5 22 21.5 18.5C21.5 14 20.5 9 18 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M14.5 17.5C11 14 7.5 12.5 5 13C6 18 9.5 22.5 14.5 24.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21.5 17.5C25 14 28.5 12.5 31 13C30 18 26.5 22.5 21.5 24.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10 21.5C6.5 21.5 4 22.5 2.5 24C6 26.5 11.5 27.5 18 27.5C24.5 27.5 30 26.5 33.5 24C32 22.5 29.5 21.5 26 21.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>YOGA BLISS</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html#page1">Home</a>
+      <a href="index.html#page2">About</a>
+      <a href="classes.html">Classes</a>
+      <a href="workshops.html" class="active">Workshops</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="nav-auth-group">
+      <a href="login.html" class="nav-login-btn">Login</a>
+      <a href="admin-login.html" class="admin-nav-btn">Admin</a>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <!-- Page Header -->
+    <header class="page-header">
+      <h1>
+        Transformative Yoga Workshops
+        <svg class="header-leaf" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M14 52C22 40 32 26 48 10" stroke="#96cc48" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M24 38C16 33 14 22 19 15C25 19 28 28 24 38Z" fill="#89c13d" stroke="#daf0ae" stroke-width="1.2"/>
+          <path d="M36 25C29 20 28 11 33 5C39 9 41 17 36 25Z" fill="#a2d655" stroke="#e4f5be" stroke-width="1.2"/>
+          <path d="M27 36C35 33 44 35 49 41C41 44 33 42 27 36Z" fill="#7eb434" stroke="#d5eca8" stroke-width="1.2"/>
+          <path d="M39 23C47 20 55 21 59 27C52 30 44 29 39 23Z" fill="#98cf4a" stroke="#e0f3b8" stroke-width="1.2"/>
+        </svg>
+      </h1>
+      <p>Step beyond daily practice into immersive weekend intensives, mindful breathwork masterclasses, and sound healing retreats.</p>
+    </header>
+
+    <!-- 3-Column Workshop Cards -->
+    <section class="workshops-grid">
+      <!-- Card 1 -->
+      <article class="workshop-card">
+        <div class="card-img-wrap">
+          <span class="card-badge">WEEKEND INTENSIVE</span>
+          <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=900&q=90" alt="Chakra Awakening & Energy Flow">
+        </div>
+        <div class="card-body">
+          <h3>Chakra Awakening &amp; Energy Flow</h3>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Sat &ndash; Sun</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>9:00 AM &ndash; 1:00 PM</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Elena Vance</span>
+            </div>
+          </div>
+          <p>Explore subtle energy bodies, active asanas, and guided chakra alignment for deep vital harmony.</p>
+          <div class="card-action">
+            <a href="reserve.html?workshop=chakra" class="btn-outline">Learn More &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="workshop-card">
+        <div class="card-img-wrap">
+          <span class="card-badge">MASTERCLASS</span>
+          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=90" alt="Pranayama: The Power of Breath">
+        </div>
+        <div class="card-body">
+          <h3>Pranayama: The Power of Breath</h3>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>This Saturday</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>8:00 AM &ndash; 11:00 AM</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Marcus Reed</span>
+            </div>
+          </div>
+          <p>Master ancient yogic breathing techniques to balance the nervous system and calm the mind.</p>
+          <div class="card-action">
+            <a href="reserve.html?workshop=pranayama" class="btn-reserve">Reserve Spot</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="workshop-card">
+        <div class="card-img-wrap">
+          <span class="card-badge">EVENING SPECIAL</span>
+          <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=900&q=90" alt="Sound Bath & Sunset Yin Yoga">
+        </div>
+        <div class="card-body">
+          <h3>Sound Bath &amp; Sunset Yin Yoga</h3>
+          <div class="card-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Sunday Evening</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>5:30 PM &ndash; 8:00 PM</span>
+            </div>
+            <div class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Maya Patel</span>
+            </div>
+          </div>
+          <p>Restorative yin sequences paired with the healing resonance of Tibetan singing bowls at golden hour.</p>
+          <div class="card-action">
+            <a href="reserve.html?workshop=soundbath" class="btn-reserve">Reserve Spot</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Shared Atmospheric Footer -->
+  <footer class="yb-footer">
+    <div class="yb-footer-inner">
+      <div class="yb-footer-grid">
+        <div class="yb-footer-col">
+          <h4>Explore</h4>
+          <ul class="yb-footer-links">
+            <li><a href="index.html#page1">Home</a></li>
+            <li><a href="index.html#page2">About Us</a></li>
+            <li><a href="morning.html">Schedule</a></li>
+            <li><a href="classes.html">Classes</a></li>
+            <li><a href="workshops.html">Workshops</a></li>
+            <li><a href="workshops.html">Retreats</a></li>
+            <li><a href="workshops.html">Special Events</a></li>
+          </ul>
+        </div>
+
+        <div class="yb-footer-col">
+          <h4>Studio</h4>
+          <ul class="yb-footer-links">
+            <li><a href="index.html#page2">Our Teachers</a></li>
+            <li><a href="classes.html">Memberships</a></li>
+            <li><a href="contact.html">Private Sessions</a></li>
+            <li><a href="contact.html">Gift Cards</a></li>
+            <li><a href="classes.html">Studio Shop</a></li>
+            <li><a href="index.html#page3">Testimonials</a></li>
+          </ul>
+        </div>
+
+        <div class="yb-footer-col">
+          <h4>Resources</h4>
+          <ul class="yb-footer-links">
+            <li><a href="index.html#page2">Blog &amp; Articles</a></li>
+            <li><a href="morning.html">Beginner's Guide</a></li>
+            <li><a href="contact.html">FAQ</a></li>
+            <li><a href="workshops.html">Community</a></li>
+            <li><a href="contact.html">Careers</a></li>
+            <li><a href="contact.html">Partner With Us</a></li>
+          </ul>
+        </div>
+
+        <div class="yb-footer-col">
+          <h4>Visit Us</h4>
+          <ul class="yb-footer-contact-list">
+            <li class="yb-footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>108 Harmony Way,<br>Lotus Garden Sanctuary,<br>Peace Valley, CA 94107</span>
+            </li>
+            <li class="yb-footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+15552349642">+1 (555) 234-YOGA (9642)</a>
+            </li>
+            <li class="yb-footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:namaste@yogabliss.com">namaste@yogabliss.com</a>
+            </li>
+            <li class="yb-footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Mon&ndash;Fri: 6:00 AM &ndash; 8:30 PM<br>Sat&ndash;Sun: 7:00 AM &ndash; 7:00 PM</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="yb-footer-bottom">
+        <div class="yb-footer-copy">&copy; 2026 Yoga Bliss Sanctuary. All Rights Reserved.</div>
+        <div class="yb-footer-legal">
+          <a href="contact.html">Privacy Policy</a>
+          <span class="yb-footer-sep">|</span>
+          <a href="contact.html">Terms of Service</a>
+          <span class="yb-footer-sep">|</span>
+          <a href="contact.html">Cookie Policy</a>
+          <span class="yb-footer-sep">|</span>
+          <a href="contact.html">Accessibility</a>
+        </div>
+        <div class="yb-footer-credit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+          <span>Built with mindfulness &amp; peace.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="footer.js"></script>
+</body>
+</html>

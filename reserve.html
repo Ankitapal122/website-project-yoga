@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserve Your Spot - Yoga Bliss 🌿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      color: #f3f6f2;
+      background-color: #141a1e;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(14, 19, 24, 0.34) 0%,
+          rgba(10, 15, 20, 0.56) 100%
+        ),
+        url("footer-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .reserve-card {
+      position: relative;
+      width: 100%;
+      max-width: 660px;
+      padding: 30px 34px 26px;
+      border-radius: 22px;
+      background: linear-gradient(
+        180deg,
+        rgba(42, 51, 60, 0.9) 0%,
+        rgba(28, 35, 43, 0.94) 100%
+      );
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: rgba(232, 238, 242, 0.72);
+      font-size: 22px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .reserve-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .top-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #91e234 0%, #78cc22 100%);
+      color: #132908;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 6px 15px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(126, 212, 38, 0.3);
+    }
+
+    .reserve-header h1 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .reserve-header h1 svg {
+      width: 24px;
+      height: 24px;
+      color: #a9d982;
+    }
+
+    .workshop-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .workshop-guide {
+      font-size: 13px;
+      color: rgba(210, 220, 226, 0.74);
+    }
+
+    /* Info Box */
+    .info-summary-box {
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 13px;
+      color: rgba(232, 238, 240, 0.9);
+    }
+
+    .info-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-item svg {
+      width: 14px;
+      height: 14px;
+      color: rgba(206, 218, 222, 0.8);
+      flex-shrink: 0;
+    }
+
+    .spots-left-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(214, 162, 54, 0.18);
+      border: 1px solid rgba(235, 185, 76, 0.36);
+      color: #f3c868;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Spots Stepper Row */
+    .spots-section {
+      margin-bottom: 20px;
+    }
+
+    .section-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .spots-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stepper-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 10px 6px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .stepper-count {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      min-width: 52px;
+    }
+
+    .stepper-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .step-btn:hover {
+      background: rgba(133, 220, 42, 0.25);
+      border-color: #8ce432;
+    }
+
+    .price-per-person {
+      font-size: 13.5px;
+      color: rgba(212, 222, 226, 0.8);
+    }
+
+    .price-per-person strong {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-right: 4px;
+    }
+
+    /* Attendee Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.85px;
+      text-transform: uppercase;
+      color: rgba(214, 224, 228, 0.74);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 41px;
+      padding: 0 13px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-input::placeholder {
+      color: rgba(210, 220, 226, 0.52);
+    }
+
+    .form-input:focus {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #8ce432;
+      box-shadow: 0 0 0 3px rgba(132, 224, 52, 0.16);
+    }
+
+    .phone-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .phone-flag {
+      position: absolute;
+      left: 12px;
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .phone-wrap .form-input {
+      padding-left: 38px;
+    }
+
+    /* Included + Total Box Row */
+    .summary-footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .included-box h4 {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 9px;
+    }
+
+    .included-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .included-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.2px;
+      color: rgba(220, 230, 226, 0.82);
+    }
+
+    .included-list li svg {
+      width: 14px;
+      height: 14px;
+      color: #7ee02a;
+      flex-shrink: 0;
+    }
+
+    .total-box {
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .total-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .total-sub {
+      font-size: 11px;
+      color: rgba(206, 216, 222, 0.68);
+    }
+
+    .total-amount {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .pay-btn {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #6be31b 0%, #4ec412 100%);
+      color: #0e2406;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 10px 26px rgba(92, 212, 24, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .pay-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 14px 32px rgba(92, 212, 24, 0.5);
+    }
+
+    .trust-note {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.6px;
+      color: rgba(204, 214, 220, 0.7);
+    }
+
+    .trust-note svg {
+      width: 12px;
+      height: 12px;
+      color: rgba(204, 214, 220, 0.76);
+    }
+
+    /* Success Screen */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 20px 8px 10px;
+    }
+
+    .success-state.show {
+      display: block;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(116, 230, 30, 0.18);
+      border: 2px solid #8be854;
+      color: #a9f474;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .success-icon svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .success-state h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.9rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .success-state p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(226, 234, 232, 0.86);
+      margin-bottom: 20px;
+    }
+
+    .ticket-box {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 22px;
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ticket-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: rgba(235, 240, 238, 0.9);
+    }
+
+    .ticket-row span:first-child {
+      color: #a6d17c;
+      font-weight: 600;
+    }
+
+    .success-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .back-btn-secondary {
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.2s ease;
+    }
+
+    .back-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    @media (max-width: 640px) {
+      .reserve-card {
+        padding: 24px 18px 22px;
+      }
+
+      .form-grid,
+      .summary-footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="reserve-card">
+    <button type="button" class="close-btn" id="closeBtn" aria-label="Close reservation">&times;</button>
+
+    <div id="reserveFormView">
+      <div class="reserve-header">
+        <div id="wsBadge" class="top-badge">MASTERCLASS &bull; LIMITED SPOTS</div>
+        <div>
+          <h1>
+            <span>Reserve Your Spot</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          </h1>
+        </div>
+        <div id="wsTitle" class="workshop-name">Pranayama: The Power of Breath</div>
+        <div id="wsGuide" class="workshop-guide">Guided by Marcus Reed</div>
+      </div>
+
+      <!-- Workshop Schedule Summary -->
+      <div class="info-summary-box">
+        <div class="info-row">
+          <span class="info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span id="wsDate">This Saturday, 19 Dec</span>
+          </span>
+          <span>&bull;</span>
+          <span class="info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="wsTime">8:00 AM &ndash; 11:00 AM (3 Hours)</span>
+          </span>
+        </div>
+        <div class="info-row">
+          <span class="info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="wsLocation">Main Lotus Hall, Yoga Bliss Studio</span>
+          </span>
+          <span id="wsSpotsPill" class="spots-left-pill">&#8987; Only 4 spots left! (Max 25 participants)</span>
+        </div>
+      </div>
+
+      <!-- Spot Counter -->
+      <div class="spots-section">
+        <div class="section-label">Select Number of Spots:</div>
+        <div class="spots-bar">
+          <div class="stepper-pill">
+            <span id="spotCountText" class="stepper-count">1 Spot</span>
+            <div class="stepper-btns">
+              <button type="button" class="step-btn" id="decSpot" aria-label="Decrease spots">&minus;</button>
+              <button type="button" class="step-btn" id="incSpot" aria-label="Increase spots">+</button>
+            </div>
+          </div>
+          <div class="price-per-person">
+            <strong id="pricePerPersonText">&#8377;999</strong> per person
+          </div>
+        </div>
+      </div>
+
+      <!-- Attendee Form -->
+      <form id="reserveForm">
+        <div class="section-label">Attendee Information</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="attendeeName">Full Name</label>
+            <input type="text" id="attendeeName" class="form-input" placeholder="Ananya Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="attendeeEmail">Email Address</label>
+            <input type="email" id="attendeeEmail" class="form-input" placeholder="ananya@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="attendeePhone">Mobile Number (India)</label>
+            <div class="phone-wrap">
+              <span class="phone-flag" aria-hidden="true">&#127470;&#127475;</span>
+              <input type="tel" id="attendeePhone" class="form-input" placeholder="+91 98765 43210" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="attendeeHealth">Any Health Conditions / Breathing Issues?</label>
+            <input type="text" id="attendeeHealth" class="form-input" placeholder="None, practicing basic yoga for 6 months." />
+          </div>
+        </div>
+
+        <!-- Included + Total -->
+        <div class="summary-footer-grid">
+          <div class="included-box">
+            <h4>What's Included</h4>
+            <ul id="includedList" class="included-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>3-Hour Immersive Practical Training</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Take-home Breathwork Audio &amp; PDF Guide</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Post-session Herbal Tea &amp; Fresh Fruit</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="total-box">
+            <div>
+              <div id="totalLabel" class="total-label">Total Amount (1 Spot):</div>
+              <div class="total-sub">Inclusive of GST</div>
+            </div>
+            <div id="totalAmount" class="total-amount">&#8377;999</div>
+          </div>
+        </div>
+
+        <button type="submit" id="payBtn" class="pay-btn">Confirm &amp; Pay &#8377;999 ✨</button>
+        <div class="trust-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Secure 256-Bit Payment</span>
+          <span>|</span>
+          <span>Instant booking confirmation via WhatsApp &amp; Email</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Confirmation Screen -->
+    <div id="reserveSuccessView" class="success-state">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2>Spot Reserved!</h2>
+      <p id="successMsg">Namaste! Your workshop reservation is confirmed. Instant confirmation has been sent via WhatsApp &amp; Email.</p>
+      <div class="ticket-box">
+        <div class="ticket-row"><span>Booking Reference</span><span id="ticketRef">YBW-2026-4912</span></div>
+        <div class="ticket-row"><span>Workshop</span><span id="ticketWorkshop">Pranayama: The Power of Breath</span></div>
+        <div class="ticket-row"><span>Spots Reserved</span><span id="ticketSpots">1 Spot</span></div>
+        <div class="ticket-row"><span>Total Paid</span><span id="ticketPaid">&#8377;999</span></div>
+        <div class="ticket-row"><span>Attendee</span><span id="ticketAttendee">Ananya Sharma</span></div>
+      </div>
+      <div class="success-actions">
+        <a href="workshops.html" class="pay-btn" style="width:auto; padding: 0 28px; text-decoration:none;">Back to Workshops</a>
+        <a href="index.html" class="back-btn-secondary">Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WORKSHOPS = {
+      pranayama: {
+        badge: "MASTERCLASS • LIMITED SPOTS",
+        title: "Pranayama: The Power of Breath",
+        guide: "Guided by Marcus Reed",
+        date: "This Saturday, 19 Dec",
+        time: "8:00 AM – 11:00 AM (3 Hours)",
+        location: "Main Lotus Hall, Yoga Bliss Studio",
+        spotsLeft: 4,
+        maxSpots: 25,
+        price: 999,
+        included: [
+          "3-Hour Immersive Practical Training",
+          "Take-home Breathwork Audio & PDF Guide",
+          "Post-session Herbal Tea & Fresh Fruit"
+        ]
+      },
+      chakra: {
+        badge: "WEEKEND INTENSIVE • LIMITED SPOTS",
+        title: "Chakra Awakening & Energy Flow",
+        guide: "Guided by Elena Vance",
+        date: "Sat – Sun, 19–20 Dec",
+        time: "9:00 AM – 1:00 PM (4 Hours)",
+        location: "Main Lotus Hall & Garden Lawn",
+        spotsLeft: 6,
+        maxSpots: 25,
+        price: 1499,
+        included: [
+          "4-Hour Guided Chakra Alignment Practice",
+          "Chakra Balancing Workbook & Audio Kit",
+          "Organic Herbal Infusions & Light Lunch"
+        ]
+      },
+      soundbath: {
+        badge: "EVENING SPECIAL • LIMITED SPOTS",
+        title: "Sound Bath & Sunset Yin Yoga",
+        guide: "Guided by Maya Patel",
+        date: "Sunday Evening, 20 Dec",
+        time: "5:30 PM – 8:00 PM (2.5 Hours)",
+        location: "Candlelight Hall & Sunset Deck",
+        spotsLeft: 5,
+        maxSpots: 20,
+        price: 1199,
+        included: [
+          "2.5-Hour Sunset Yin & Singing Bowl Session",
+          "Eye Pillow, Bolsters & Aromatherapy",
+          "Warm Chamomile Tea & Mindful Circle"
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const key = (params.get("workshop") || "pranayama").toLowerCase();
+    const ws = WORKSHOPS[key] || WORKSHOPS.pranayama;
+
+    let spots = 1;
+
+    function formatINR(num) {
+      return "₹" + num.toLocaleString("en-IN");
+    }
+
+    // Populate workshop details
+    document.title = `Reserve ${ws.title} - Yoga Bliss 🌿`;
+    document.getElementById("wsBadge").textContent = ws.badge;
+    document.getElementById("wsTitle").textContent = ws.title;
+    document.getElementById("wsGuide").textContent = ws.guide;
+    document.getElementById("wsDate").textContent = ws.date;
+    document.getElementById("wsTime").textContent = ws.time;
+    document.getElementById("wsLocation").textContent = ws.location;
+    document.getElementById("wsSpotsPill").textContent = `⏳ Only ${ws.spotsLeft} spots left! (Max ${ws.maxSpots} participants)`;
+    document.getElementById("pricePerPersonText").textContent = formatINR(ws.price);
+
+    const includedList = document.getElementById("includedList");
+    includedList.innerHTML = ws.included.map(item => `
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>${item}</span>
+      </li>
+    `).join("");
+
+    function updateTotals() {
+      const label = spots === 1 ? "1 Spot" : `${spots} Spots`;
+      const total = spots * ws.price;
+      document.getElementById("spotCountText").textContent = label;
+      document.getElementById("totalLabel").textContent = `Total Amount (${label}):`;
+      document.getElementById("totalAmount").textContent = formatINR(total);
+      document.getElementById("payBtn").textContent = `Confirm & Pay ${formatINR(total)} ✨`;
+    }
+    updateTotals();
+
+    // Sync with Admin CMS live workshop data if available
+    fetch("/api/site-config")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((cfg) => {
+        if (!cfg || !Array.isArray(cfg.workshops)) return;
+        const live = cfg.workshops.find((w) => w.id === key);
+        if (!live) return;
+        ws.title = live.title || ws.title;
+        ws.badge = live.badge ? `${live.badge} • LIMITED SPOTS` : ws.badge;
+        ws.guide = live.instructor ? `Guided by ${live.instructor}` : ws.guide;
+        ws.date = live.date || ws.date;
+        ws.time = live.time || ws.time;
+        ws.location = live.location || ws.location;
+        ws.price = Number(live.price) || ws.price;
+        ws.spotsLeft = Number(live.spotsLeft ?? ws.spotsLeft);
+        document.getElementById("wsBadge").textContent = ws.badge;
+        document.getElementById("wsTitle").textContent = ws.title;
+        document.getElementById("wsGuide").textContent = ws.guide;
+        document.getElementById("wsDate").textContent = ws.date;
+        document.getElementById("wsTime").textContent = ws.time;
+        document.getElementById("wsLocation").textContent = ws.location;
+        document.getElementById("wsSpotsPill").textContent = `⏳ Only ${ws.spotsLeft} spots left! (Max ${ws.maxSpots} participants)`;
+        document.getElementById("pricePerPersonText").textContent = formatINR(ws.price);
+        updateTotals();
+      })
+      .catch(() => {});
+
+    document.getElementById("decSpot").addEventListener("click", () => {
+      if (spots > 1) {
+        spots -= 1;
+        updateTotals();
+      }
+    });
+
+    document.getElementById("incSpot").addEventListener("click", () => {
+      if (spots < ws.spotsLeft) {
+        spots += 1;
+        updateTotals();
+      }
+    });
+
+    document.getElementById("closeBtn").addEventListener("click", () => {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "workshops.html";
+      }
+    });
+
+    document.getElementById("reserveForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("attendeeName").value.trim() || "Yoga Guest";
+      const email = document.getElementById("attendeeEmail").value.trim();
+      const phone = document.getElementById("attendeePhone").value.trim();
+      const health = document.getElementById("attendeeHealth").value.trim();
+      const label = spots === 1 ? "1 Spot" : `${spots} Spots`;
+      const totalNum = spots * ws.price;
+      const total = formatINR(totalNum);
+      const payBtn = document.getElementById("payBtn");
+      payBtn.textContent = "Processing...";
+      payBtn.disabled = true;
+
+      let refId = `YBW-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      try {
+        const res = await fetch("/api/bookings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "workshop",
+            programKey: key,
+            programName: ws.title,
+            name,
+            email,
+            phone,
+            passOrSpots: label,
+            amount: totalNum,
+            notes: health
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.booking && data.booking.id) {
+          refId = data.booking.id;
+        }
+      } catch (err) {}
+
+      document.getElementById("ticketRef").textContent = refId;
+      document.getElementById("ticketWorkshop").textContent = ws.title;
+      document.getElementById("ticketSpots").textContent = label;
+      document.getElementById("ticketPaid").textContent = total;
+      document.getElementById("ticketAttendee").textContent = name;
+      document.getElementById("successMsg").textContent =
+        `Namaste, ${name}! Your reservation for ${ws.title} (${label}) is confirmed. Confirmation has been sent to ${email} and your WhatsApp.`;
+
+      document.getElementById("reserveFormView").style.display = "none";
+      document.getElementById("reserveSuccessView").classList.add("show");
+    });
+  </script>
+</body>
+</html>

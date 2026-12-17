@@ -1,0 +1,268 @@
+{
+  "settings": {
+    "studioName": "YOGA BLISS",
+    "adminName": "Ankita Pal",
+    "adminEmail": "palankita450000@gmail.com",
+    "adminPassword": "admin123",
+    "heroEyebrow": "BALANCE YOUR MIND, BODY & SOUL",
+    "heroTitle": "Find Inner Peace",
+    "heroSubtitle": "Welcome to Yoga Bliss — your sanctuary for self-discovery and harmony. Join us to experience mindfulness, strength, and inner calm through yoga practice.",
+    "address": "108 Harmony Way, Lotus Garden Sanctuary, Peace Valley, CA 94107",
+    "phone": "7249417658",
+    "email": "namaste@yogabliss.com",
+    "hoursWeekday": "Mon–Fri: 6:00 AM – 8:30 PM",
+    "hoursWeekend": "Sat–Sun: 7:00 AM – 7:00 PM"
+  },
+  "classes": [
+    {
+      "id": "morning",
+      "badge": "DAWN • DAILY",
+      "title": "Morning Energy Flow",
+      "time": "6:00 AM – 7:00 AM • Mon – Sat",
+      "level": "All Levels",
+      "instructor": "Elena Vance",
+      "studio": "Main Lotus Hall & Garden Lawn",
+      "desc": "Awaken your body, boost circulation, and quiet your mental chatter before the busy day begins.",
+      "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=85",
+      "pageUrl": "morning.html"
+    },
+    {
+      "id": "evening",
+      "badge": "SUNSET • RESTORATIVE",
+      "title": "Evening Relax Session",
+      "time": "6:00 PM – 7:00 PM • Mon – Fri",
+      "level": "All Levels",
+      "instructor": "Maya Patel",
+      "studio": "Candlelight Hall & Sunset Deck",
+      "desc": "Release daily stress with slow mindful flows, restorative yin, and grounding breathing exercises.",
+      "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=85",
+      "pageUrl": "evening.html"
+    },
+    {
+      "id": "weekend",
+      "badge": "WEEKEND INTENSIVE",
+      "title": "Weekend Workshop",
+      "time": "Sat – Sun • Various Timings",
+      "level": "All Levels",
+      "instructor": "Marcus Reed",
+      "studio": "Main Lotus Hall & Garden Lawn",
+      "desc": "Deepen your practice with immersive weekend intensives, pranayama, and sound healing.",
+      "image": "https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=900&q=85",
+      "pageUrl": "weekend.html"
+    }
+  ],
+  "workshops": [
+    {
+      "id": "chakra",
+      "badge": "WEEKEND INTENSIVE",
+      "title": "Chakra Awakening & Energy Flow",
+      "date": "Sat – Sun, 19–20 Dec",
+      "time": "9:00 AM – 1:00 PM (4 Hours)",
+      "instructor": "Elena Vance",
+      "location": "Main Lotus Hall & Garden Lawn",
+      "price": 1499,
+      "spotsLeft": 6,
+      "maxSpots": 25,
+      "desc": "Explore subtle energy bodies, active asanas, and guided chakra alignment for deep vital harmony.",
+      "image": "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=900&q=90",
+      "included": [
+        "4-Hour Guided Chakra Alignment Practice",
+        "Chakra Balancing Workbook & Audio Kit",
+        "Organic Herbal Infusions & Light Lunch"
+      ]
+    },
+    {
+      "id": "pranayama",
+      "badge": "MASTERCLASS",
+      "title": "Pranayama: The Power of Breath",
+      "date": "This Saturday, 19 Dec",
+      "time": "8:00 AM – 11:00 AM (3 Hours)",
+      "instructor": "Marcus Reed",
+      "location": "Main Lotus Hall, Yoga Bliss Studio",
+      "price": 999,
+      "spotsLeft": 4,
+      "maxSpots": 25,
+      "desc": "Master ancient yogic breathing techniques to balance the nervous system and calm the mind.",
+      "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=90",
+      "included": [
+        "3-Hour Immersive Practical Training",
+        "Take-home Breathwork Audio & PDF Guide",
+        "Post-session Herbal Tea & Fresh Fruit"
+      ]
+    },
+    {
+      "id": "soundbath",
+      "badge": "EVENING SPECIAL",
+      "title": "Sound Bath & Sunset Yin Yoga",
+      "date": "Sunday Evening, 20 Dec",
+      "time": "5:30 PM – 8:00 PM (2.5 Hours)",
+      "instructor": "Maya Patel",
+      "location": "Candlelight Hall & Sunset Deck",
+      "price": 1199,
+      "spotsLeft": 5,
+      "maxSpots": 20,
+      "desc": "Restorative yin sequences paired with the healing resonance of Tibetan singing bowls at golden hour.",
+      "image": "https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=900&q=90",
+      "included": [
+        "2.5-Hour Sunset Yin & Singing Bowl Session",
+        "Eye Pillow, Bolsters & Aromatherapy",
+        "Warm Chamomile Tea & Mindful Circle"
+      ]
+    }
+  ],
+  "galleries": {
+    "morning": [
+      {
+        "title": "Sunrise Stretch",
+        "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "title": "Morning Meditation",
+        "image": "https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "title": "Surya Namaskar",
+        "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "title": "Morning Energy",
+        "image": "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "title": "Mindful Breathing",
+        "image": "https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "title": "Peaceful Savasana",
+        "image": "https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=900&q=85"
+      }
+    ],
+    "evening": [
+      {
+        "title": "Sunset Stretch",
+        "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "title": "Candlelight Yin",
+        "image": "https://images.unsplash.com/photo-1510894347713-fc3ed6fdf539?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "title": "Evening Meditation",
+        "image": "https://images.unsplash.com/photo-1528715471579-d1bcf0ba5e83?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "title": "Sound Bath Healing",
+        "image": "https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "title": "Moonlight Flow",
+        "image": "https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "title": "Deep Relaxation",
+        "image": "https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=900&q=85"
+      }
+    ],
+    "weekend": [
+      {
+        "title": "Garden Group Flow",
+        "image": "https://images.unsplash.com/photo-1588286840104-8957b019727f?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "title": "Partner Stretching",
+        "image": "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "title": "Pranayama Circle",
+        "image": "https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "title": "Herbal Tea Break",
+        "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "title": "Balance & Strength",
+        "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        "title": "Guided Sound Immersion",
+        "image": "https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=900&q=85"
+      }
+    ]
+  },
+  "bookings": [
+    {
+      "id": "YBW-2026-4809",
+      "type": "workshop",
+      "programKey": "chakra",
+      "programName": "Chakra Awakening & Energy Flow",
+      "name": "Rahul Mehta",
+      "email": "rahul.mehta@example.com",
+      "phone": "+91 98201 11420",
+      "passOrSpots": "1 Spot",
+      "amount": 1499,
+      "notes": "First workshop visit",
+      "status": "Pending",
+      "createdAt": "2026-12-16T14:30:00.000Z"
+    },
+    {
+      "id": "YBW-2026-4808",
+      "type": "workshop",
+      "programKey": "soundbath",
+      "programName": "Sound Bath & Sunset Yin Yoga",
+      "name": "Sarah Jenkins",
+      "email": "sarah.j@example.com",
+      "phone": "+1 (555) 392-1104",
+      "passOrSpots": "2 Spots",
+      "amount": 2398,
+      "notes": "None",
+      "status": "Completed",
+      "createdAt": "2026-12-16T11:00:00.000Z"
+    },
+    {
+      "id": "YBW-2026-4807",
+      "type": "workshop",
+      "programKey": "pranayama",
+      "programName": "Pranayama: The Power of Breath",
+      "name": "Elena Rostova",
+      "email": "elena.r@example.com",
+      "phone": "+91 98112 77890",
+      "passOrSpots": "1 Spot",
+      "amount": 999,
+      "notes": "Practicing yoga for 6 months",
+      "status": "Confirmed",
+      "createdAt": "2026-12-15T16:45:00.000Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "MSG-2026-101",
+      "name": "Priya Verma",
+      "email": "priya.verma@example.com",
+      "phone": "+91 98711 22334",
+      "subject": "Private Sessions",
+      "message": "Hi! I would love to inquire about private morning yoga sessions for beginners.",
+      "createdAt": "2026-12-17T06:40:00.000Z"
+    }
+  ],
+  "members": [
+    {
+      "email": "ananya@example.com",
+      "name": "Ananya Sharma",
+      "joinedAt": "2026-12-10T09:00:00.000Z",
+      "loginCount": 5
+    },
+    {
+      "email": "rahul.mehta@example.com",
+      "name": "Rahul Mehta",
+      "joinedAt": "2026-12-12T10:30:00.000Z",
+      "loginCount": 2
+    },
+    {
+      "email": "sarah.j@example.com",
+      "name": "Sarah Jenkins",
+      "joinedAt": "2026-12-14T15:20:00.000Z",
+      "loginCount": 4
+    }
+  ]
+}
