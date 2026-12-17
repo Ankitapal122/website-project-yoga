@@ -12,12 +12,17 @@ const PORT = process.env.PORT || 5000;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/yoga_bliss';
 
 const ADMIN_EMAIL = 'palankita450000@gmail.com';
-const DATA_DIR = path.join(__dirname, 'data');
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const DATA_DIR = IS_VERCEL ? path.join('/tmp', 'yoga_bliss_data') : path.join(__dirname, 'data');
 const STORE_PATH = path.join(DATA_DIR, 'store.json');
-const UPLOADS_DIR = path.join(__dirname, 'uploads');
+const UPLOADS_DIR = IS_VERCEL ? path.join('/tmp', 'yoga_bliss_uploads') : path.join(__dirname, 'uploads');
 
-if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
-if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+try {
+  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+  if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+} catch (e) {
+  console.warn('Directory init warning:', e.message);
+}
 
 // Active admin tokens in memory
 const activeAdminTokens = new Map();
@@ -650,7 +655,7 @@ app.put('/api/admin/settings', requireAdmin, (req, res) => {
   res.json({ success: true, settings: safeSettings });
 });
 
-// Upload Image (Base64 DataURL -> saved to /uploads/...)
+// Upload Image (Base64 DataURL -> saved to /uploads/... locally, or returned inline on Vercel)
 app.post('/api/admin/upload', requireAdmin, (req, res) => {
   try {
     const { filename, dataUrl } = req.body || {};
@@ -660,6 +665,9 @@ app.post('/api/admin/upload', requireAdmin, (req, res) => {
     const matches = dataUrl.match(/^data:image\/(png|jpeg|jpg|webp|gif);base64,(.+)$/i);
     if (!matches) {
       return res.status(400).json({ success: false, message: 'Unsupported image format.' });
+    }
+    if (IS_VERCEL) {
+      return res.json({ success: true, url: dataUrl });
     }
     const ext = matches[1].toLowerCase() === 'jpeg' ? 'jpg' : matches[1].toLowerCase();
     const buffer = Buffer.from(matches[2], 'base64');
@@ -677,10 +685,14 @@ app.post('/api/admin/upload', requireAdmin, (req, res) => {
   }
 });
 
-// Start Server
-app.listen(PORT, () => {
-  console.log(`🌿 Yoga Bliss server running at http://localhost:${PORT}`);
-  console.log(`👉 Main page:   http://localhost:${PORT}/index.html`);
-  console.log(`👉 Admin Login: http://localhost:${PORT}/admin-login.html`);
-  console.log(`👉 Admin Panel: http://localhost:${PORT}/admin.html`);
-});
+// Start Server (local / Railway / Render) or export app for Vercel serverless
+if (!IS_VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🌿 Yoga Bliss server running at http://localhost:${PORT}`);
+    console.log(`👉 Main page:   http://localhost:${PORT}/index.html`);
+    console.log(`👉 Admin Login: http://localhost:${PORT}/admin-login.html`);
+    console.log(`👉 Admin Panel: http://localhost:${PORT}/admin.html`);
+  });
+}
+
+module.exports = app;
