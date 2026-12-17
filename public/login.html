@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Yoga Bliss 🌿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="footer.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      background-color: #18231c;
+      background-image:
+        linear-gradient(180deg, rgba(16, 24, 18, 0.08) 0%, rgba(12, 20, 14, 0.16) 100%),
+        url("login-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    .login-stage {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    /* Top-left Back to Home Pill */
+    .back-home {
+      position: fixed;
+      top: 22px;
+      left: 24px;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      background: rgba(52, 60, 56, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 9px 18px;
+      border-radius: 999px;
+      transition: background 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+    }
+
+    .back-home:hover {
+      background: rgba(68, 78, 72, 0.72);
+      border-color: rgba(255, 255, 255, 0.6);
+      transform: translateX(-2px);
+    }
+
+    /* Center Frosted Glass Login Card */
+    .login-card {
+      width: 440px;
+      max-width: 100%;
+      padding: 44px 40px 38px;
+      border-radius: 26px;
+      background: linear-gradient(
+        180deg,
+        rgba(155, 165, 158, 0.28) 0%,
+        rgba(86, 94, 88, 0.38) 52%,
+        rgba(56, 64, 58, 0.52) 100%
+      );
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
+      border: 1.2px solid rgba(255, 255, 255, 0.32);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Brand Emblem + Header */
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #4a6345 0%, #2f432c 100%);
+      border: 1px solid rgba(220, 232, 200, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      margin-bottom: 14px;
+    }
+
+    .brand-badge svg {
+      width: 34px;
+      height: 30px;
+      color: #d8cfa8;
+    }
+
+    .brand-badge span {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 7.5px;
+      letter-spacing: 1px;
+      color: #e4dcb8;
+      font-weight: 600;
+    }
+
+    .logo-wrap h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      color: #ffffff;
+      font-size: 31px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .title-leaf {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .logo-wrap p {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 14px;
+      margin-top: 6px;
+      font-weight: 400;
+    }
+
+    /* Form Controls */
+    #loginMessage {
+      display: none;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 15px;
+      width: 17px;
+      height: 17px;
+      color: rgba(255, 255, 255, 0.78);
+      pointer-events: none;
+    }
+
+    .form-group input {
+      width: 100%;
+      height: 48px;
+      padding: 0 44px 0 42px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.2px solid rgba(255, 255, 255, 0.36);
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .form-group input:focus {
+      border-color: #79f032;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.72);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease;
+    }
+
+    .pw-toggle:hover {
+      color: #ffffff;
+    }
+
+    .pw-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .forgot {
+      text-align: right;
+      margin-top: -8px;
+      margin-bottom: 22px;
+    }
+
+    .forgot a {
+      color: #9be870;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .forgot a:hover {
+      color: #c2ff9e;
+      text-decoration: underline;
+    }
+
+    /* Pastel Chartreuse Lime Sign In Button with Dark Text */
+    .btn-login {
+      width: 100%;
+      height: 48px;
+      background: linear-gradient(180deg, #b8ff5c 0%, #a5f24c 100%);
+      color: #162a10;
+      border: 1px solid rgba(235, 255, 195, 0.65);
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 6px 26px rgba(178, 250, 86, 0.48);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-login:hover {
+      background: linear-gradient(180deg, #c6ff75 0%, #b2f75c 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(178, 250, 86, 0.62);
+    }
+
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    .btn-login:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0 18px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .divider span {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 12.5px;
+      font-weight: 400;
+    }
+
+    /* Social Buttons */
+    .social-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .btn-social {
+      height: 44px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-google {
+      background: #ffffff;
+      color: #24292e;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .btn-google:hover {
+      background: #f5f7f5;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+    }
+
+    .btn-facebook {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+    }
+
+    .btn-facebook:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    .card-footer {
+      margin-top: 22px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 13.5px;
+    }
+
+    .card-footer a {
+      color: #a8eb54;
+      font-weight: 700;
+      text-decoration: none;
+      margin-left: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .card-footer a:hover {
+      color: #9bf763;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 34px 24px 30px;
+      }
+
+      .back-home {
+        top: 14px;
+        left: 14px;
+        font-size: 13px;
+        padding: 7px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-home">&larr; Back to Home</a>
+
+  <div class="login-stage">
+  <div class="login-card">
+    <div class="logo-wrap">
+      <div class="brand-badge">
+        <svg viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 4C15.5 9 14.5 14 14.5 18.5C14.5 22 16 24.5 18 25.5C20 24.5 21.5 22 21.5 18.5C21.5 14 20.5 9 18 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M14.5 17.5C11 14 7.5 12.5 5 13C6 18 9.5 22.5 14.5 24.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M21.5 17.5C25 14 28.5 12.5 31 13C30 18 26.5 22.5 21.5 24.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="14" r="1.4" fill="currentColor"/>
+        </svg>
+        <span>YOGA BLISS</span>
+      </div>
+      <h1>
+        Yoga Bliss
+        <svg class="title-leaf" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M14 52C22 40 32 26 48 10" stroke="#96cc48" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M24 38C16 33 14 22 19 15C25 19 28 28 24 38Z" fill="#89c13d" stroke="#daf0ae" stroke-width="1.2"/>
+          <path d="M36 25C29 20 28 11 33 5C39 9 41 17 36 25Z" fill="#a2d655" stroke="#e4f5be" stroke-width="1.2"/>
+          <path d="M27 36C35 33 44 35 49 41C41 44 33 42 27 36Z" fill="#7eb434" stroke="#d5eca8" stroke-width="1.2"/>
+        </svg>
+      </h1>
+      <p>Welcome back! Sign in to continue.</p>
+    </div>
+
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div id="loginMessage"></div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <polyline points="3 7 12 13 21 7"/>
+          </svg>
+          <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="11" width="16" height="10" rx="2"/>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          </svg>
+          <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+          <button type="button" class="pw-toggle" id="togglePw" aria-label="Show or hide password" title="Show/Hide password">
+            <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="forgot"><a href="#">Forgot password?</a></div>
+      <button type="submit" class="btn-login">Sign In</button>
+    </form>
+
+    <div class="divider"><span>or continue with</span></div>
+
+    <div class="social-btns">
+      <button type="button" class="btn-social btn-google">
+        <svg width="18" height="18" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.34-8.16 2.34-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        Google
+      </button>
+      <button type="button" class="btn-social btn-facebook">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="#ffffff">
+          <path d="M22.676 0H1.324C.593 0 0 .593 0 1.324v21.352C0 23.408.593 24 1.324 24h11.494v-9.294H9.689v-3.621h3.129V8.41c0-3.099 1.894-4.785 4.659-4.785 1.325 0 2.464.097 2.796.141v3.24h-1.921c-1.5 0-1.792.721-1.792 1.771v2.311h3.584l-.465 3.63H16.56V24h6.115c.733 0 1.325-.592 1.325-1.324V1.324C24 .593 23.408 0 22.676 0"/>
+        </svg>
+        Facebook
+      </button>
+    </div>
+
+    <div class="card-footer">
+      Don't have an account? <a href="#">Sign Up</a>
+    </div>
+  </div>
+  </div>
+
+  <!-- Shared Atmospheric Footer -->
+  <footer class="yb-footer">
+    <div class="yb-footer-inner">
+      <div class="yb-footer-grid">
+        <div class="yb-footer-col">
+          <h4>Explore</h4>
+          <ul class="yb-footer-links">
+            <li><a href="index.html#page1">Home</a></li>
+            <li><a href="index.html#page2">About Us</a></li>
+            <li><a href="morning.html">Schedule</a></li>
+            <li><a href="classes.html">Classes</a></li>
+            <li><a href="workshops.html">Workshops</a></li>
+            <li><a href="workshops.html">Retreats</a></li>
+            <li><a href="workshops.html">Special Events</a></li>
+          </ul>
+        </div>
+
+        <div class="yb-footer-col">
+          <h4>Studio</h4>
+          <ul class="yb-footer-links">
+            <li><a href="index.html#page2">Our Teachers</a></li>
+            <li><a href="classes.html">Memberships</a></li>
+            <li><a href="contact.html">Private Sessions</a></li>
+            <li><a href="contact.html">Gift Cards</a></li>
+            <li><a href="classes.html">Studio Shop</a></li>
+            <li><a href="index.html#page3">Testimonials</a></li>
+          </ul>
+        </div>
+
+        <div class="yb-footer-col">
+          <h4>Resources</h4>
+          <ul class="yb-footer-links">
+            <li><a href="index.html#page2">Blog &amp; Articles</a></li>
+            <li><a href="morning.html">Beginner's Guide</a></li>
+            <li><a href="contact.html">FAQ</a></li>
+            <li><a href="workshops.html">Community</a></li>
+            <li><a href="contact.html">Careers</a></li>
+            <li><a href="contact.html">Partner With Us</a></li>
+          </ul>
+        </div>
+
+        <div class="yb-footer-col">
+          <h4>Visit Us</h4>
+          <ul class="yb-footer-contact-list">
+            <li class="yb-footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>108 Harmony Way,<br>Lotus Garden Sanctuary,<br>Peace Valley, CA 94107</span>
+            </li>
+            <li class="yb-footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+15552349642">+1 (555) 234-YOGA (9642)</a>
+            </li>
+            <li class="yb-footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:namaste@yogabliss.com">namaste@yogabliss.com</a>
+            </li>
+            <li class="yb-footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Mon&ndash;Fri: 6:00 AM &ndash; 8:30 PM<br>Sat&ndash;Sun: 7:00 AM &ndash; 7:00 PM</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="yb-footer-bottom">
+        <div class="yb-footer-copy">&copy; 2026 Yoga Bliss Sanctuary. All Rights Reserved.</div>
+        <div class="yb-footer-legal">
+          <a href="contact.html">Privacy Policy</a>
+          <span class="yb-footer-sep">|</span>
+          <a href="contact.html">Terms of Service</a>
+          <span class="yb-footer-sep">|</span>
+          <a href="contact.html">Cookie Policy</a>
+          <span class="yb-footer-sep">|</span>
+          <a href="contact.html">Accessibility</a>
+        </div>
+        <div class="yb-footer-credit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+          <span>Built with mindfulness &amp; peace.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="footer.js"></script>
+  <script>
+    const toggle = document.getElementById("togglePw");
+    const pwInput = document.getElementById("password");
+    const eyeIcon = document.getElementById("eyeIcon");
+
+    toggle.addEventListener("click", () => {
+      if (pwInput.type === "password") {
+        pwInput.type = "text";
+        eyeIcon.innerHTML = '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.27"/><line x1="1" y1="1" x2="23" y2="23"/>';
+      } else {
+        pwInput.type = "password";
+        eyeIcon.innerHTML = '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>';
+      }
+    });
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const btn = document.querySelector(".btn-login");
+      const msgBox = document.getElementById("loginMessage");
+
+      btn.textContent = "Signing in...";
+      btn.disabled = true;
+      msgBox.style.display = "none";
+
+      const apiUrl = (window.location.protocol.startsWith("http") && (window.location.port === "5000" || window.location.port === "3000"))
+        ? "/api/login"
+        : "http://localhost:5000/api/login";
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          msgBox.style.display = "block";
+          msgBox.style.background = "rgba(46, 125, 50, 0.45)";
+          msgBox.style.border = "1px solid #79f032";
+          msgBox.style.color = "#e8f5e9";
+          msgBox.innerHTML = "✅ " + data.message + " Redirecting...";
+          setTimeout(() => { window.location.href = "index.html"; }, 1500);
+        } else {
+          msgBox.style.display = "block";
+          msgBox.style.background = "rgba(211, 47, 47, 0.42)";
+          msgBox.style.border = "1px solid #ef5350";
+          msgBox.style.color = "#ffebee";
+          msgBox.innerHTML = "⚠️ " + (data.message || "Login failed. Please check credentials.");
+          btn.textContent = "Sign In";
+          btn.disabled = false;
+        }
+      } catch (err) {
+        msgBox.style.display = "block";
+        msgBox.style.background = "rgba(211, 47, 47, 0.42)";
+        msgBox.style.border = "1px solid #ef5350";
+        msgBox.style.color = "#ffebee";
+        msgBox.innerHTML = "⚠️ Unable to reach backend server. Make sure the Node server is running on port 5000.";
+        btn.textContent = "Sign In";
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

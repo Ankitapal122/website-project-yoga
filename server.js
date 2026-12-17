@@ -275,7 +275,14 @@ app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 
 // Serve static frontend files and uploaded images
 app.use('/uploads', express.static(UPLOADS_DIR));
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(__dirname));
+
+app.get('/', (req, res) => {
+  const pubIndex = path.join(__dirname, 'public', 'index.html');
+  if (fs.existsSync(pubIndex)) return res.sendFile(pubIndex);
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 // Admin Auth Middleware
 function requireAdmin(req, res, next) {
